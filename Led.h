@@ -11,6 +11,7 @@ public:
     Led(int pin);
     void turnOn();
     void turnOff();
+    bool isOn const(); 
 };
 
 #endif
