@@ -1,7 +1,5 @@
 #ifndef SCOREBOARD_H
 #define SCOREBOARD_H
-//This class is in charge of recording the the average time, the number of rounds and 
-//the best time
 //Also in charge of ensuring reaction time occurs accurately, not too early nor late
 
 class ScoreBoard {
