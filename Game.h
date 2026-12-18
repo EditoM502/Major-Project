@@ -9,9 +9,9 @@ class Game {
 private:
     Timer timer;               
     ScoreBoard scoreBoard;     
-    int minDelayMs;            
-    std::mt19937 rng;          // random number generator for the delay
-
+    int minDelayMs; 
+    int maxDelayMs;            
+    std::mt19937 rng;          // random number generator for the delay 
     unsigned long nowMs() const;          
     bool pressedEarly(int delayMs) const; // true if Enter is pressed during the wait
 
