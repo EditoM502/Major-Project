@@ -16,9 +16,9 @@ unsigned long Game::nowMs() const {
 
 bool Game::pressedEarly(int delayMs) const {
     struct pollfd fd;
-    fd.fd = 0;            // standard input (the keyboard)
-    fd.events = POLLIN;   // wake up if there is something to read
-    return poll(&fd, 1, delayMs) > 0;   // waits up to delayMs, true if input arrived
+    fd.fd = 0;            
+    fd.events = POLLIN;   
+    return poll(&fd, 1, delayMs) > 0;   
 }
 
 int Game::chooseDelay() {
