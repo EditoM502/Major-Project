@@ -1,6 +1,6 @@
-#include "Game.h" 
+#include "Game.h"
 #include <chrono>
-#include <iostream> 
+#include <iostream>
 #include <string>
 #include <poll.h>
 
@@ -33,7 +33,7 @@ long Game::playRound() {
     std::cout << "Get ready..." << std::endl;
 
     if (pressedEarly(chooseDelay())) {
-        std::getline(std::cin, line);   // clear the early Enter
+        std::getline(std::cin, line);   
         std::cout << "Too early! Round canceled." << std::endl;
         return -1;
     }
