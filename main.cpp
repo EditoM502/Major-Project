@@ -1,26 +1,18 @@
 #include <iostream>
-#include "ScoreBoard.h" 
-#include "Timer.h" 
+#include "Game.h"
+using namespace std; 
 
-using namespace std;
 
-int main(){
-    Timer t;
-    ScoreBoard s;
-    unsigned long elapsedMs = 0;
-    //first round
-    t.start(1000);
-    elapsedMs = t.stop(1300);
-    s.addScore(elapsedMs);
-//second round
-    t.start(5000);
-    elapsedMs = t.stop(5250);
-    s.addScore(elapsedMs);
-//third round
-    t.start(3000);
-    elapsedMs = t.stop(3400);
-    s.addScore(elapsedMs);
+int main() {
+    Game game(2000, 5000);
+    int validRounds = 0;
 
-    cout << "The best Score out of three rounds is: " << s.getBestTime() << endl; 
-    return 0; 
+    while (validRounds < 3) {
+        if (game.playRound() >= 0) {
+            validRounds++;
+        }
+    }
+
+    std::cout << "Best reaction time: " << game.getBestTime() << " ms" << std::endl;
+    return 0;
 }
