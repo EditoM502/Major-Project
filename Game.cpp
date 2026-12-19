@@ -1,5 +1,6 @@
 #include "Game.h"
 #include <chrono>
+#include <iomanip>  
 #include <iostream>
 #include <string>
 #include <poll.h>
@@ -50,4 +51,27 @@ long Game::playRound() {
 
 unsigned long Game::getBestTime() const {
     return scoreBoard.getBestTime();
+}
+
+std::string Game::getRating(double averageMs) const { //new added from ln 56-77
+    if (averageMs < 200) {
+        return "Lightning fast!";
+    }
+    if (averageMs < 300) {
+        return "Quick reflexes!";
+    }
+    if (averageMs < 400) {
+        return "Not bad, keep practicing.";
+    }
+    return "Take your time and try again.";
+}
+
+void Game::printSummary() const {
+    double average = scoreBoard.getAverage();
+
+    std::cout << "----- Session summary -----" << std::endl;
+    std::cout << "Best time: " << scoreBoard.getBestTime() << " ms" << std::endl;
+    std::cout << "Average time: " << std::fixed << std::setprecision(1)
+              << average << " ms" << std::endl;
+    std::cout << getRating(average) << std::endl;
 }

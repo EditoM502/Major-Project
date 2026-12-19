@@ -2,6 +2,7 @@
 #define GAME_H
 
 #include <random>
+#include <string> //new line
 #include "Timer.h"
 #include "ScoreBoard.h"
 
@@ -20,6 +21,8 @@ public:
     long playRound();                   
     int chooseDelay();                  
     unsigned long getBestTime() const;  
+    std::string getRating(double averageMs) const;  // new lines from 23 and 24 feedback message for an average time 
+    void printSummary() const;          // prints best time, average, and rating
 };
 
 #endif

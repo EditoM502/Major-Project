@@ -12,6 +12,7 @@ public:
     ScoreBoard();
     void addScore(unsigned long timeMs);
     unsigned long getBestTime() const;
+    double getAverage() const; //new added
 };
 
 #endif

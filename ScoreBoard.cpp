@@ -25,5 +25,17 @@ unsigned long ScoreBoard::getBestTime() const{
      return best;
 }
 
+double ScoreBoard::getAverage() const { //new from ln 28-38
+    if (roundCount <= 0) {
+        return 0.0;   // 0 means "no scores yet"
+    }
+
+    unsigned long total = 0;
+    for (int i = 0; i < roundCount; i++) {
+        total = total + times[i];
+    }
+    return static_cast<double>(total) / roundCount;
+}
+
 
 

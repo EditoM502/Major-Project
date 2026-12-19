@@ -12,7 +12,6 @@ int main() {
             validRounds++;
         }
     }
-    
-    std::cout << "Best reaction time: " << game.getBestTime() << " ms" << std::endl;
+    game.printSummary(); //newly added 
     return 0;
 }
